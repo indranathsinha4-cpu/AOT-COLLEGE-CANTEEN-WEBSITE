@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>AOT Cafe</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="" name="description">
+
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans&family=Space+Grotesk&display=swap" rel="stylesheet">
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/animate/animate.min.css" rel="stylesheet">
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="css/style.css" rel="stylesheet">
+    <style>
+        @media (min-width: 700px) {
+            .title-break {
+                display: inline-block;
+            }
+        }
+
+        @media (max-width:767px) {
+            .header-logo {
+                height: 50%;
+                width: 50%;
+                margin: auto;
+                padding: 10px;
+            }
+        }
+
+        .dropbtn {
+            background-color: inherit;
+            color: #fff;
+            padding: 5px;
+            font-size: 13px;
+            border: none;
+        }
+
+        .dropdown {
+            position: relative;
+            display: inline-block;
+            z-index: 9999;
+        }
+
+        .dropdown-content {
+            padding-top: 6px;
+            margin: 0;
+            display: none;
+            position: absolute;
+            background-color: var(--bs-primary);
+            color: #fff;
+            min-width: 7rem;
+            z-index: 1;
+            box-shadow: 0 6px 0 0 var(--bs-primary) inset;
+        }
+
+        .dropdown-content a {
+            color: #fff !important;
+            padding: 5px px;
+            text-decoration: none;
+            display: block;
+        }
+
+        .dropdown-content a:hover {
+            background-color: red;
+            color: #fff !important;
+            text-align: left;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .dropdown:hover .dropbtn {
+            background-color: inherit;
+        }
+
+        .dropdown-item {
+            text-align: left;
+        }
+
+        @keyframes blink {
+            0% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+
+        .blinking-text {
+            text-align: center;
+            font-size: 14px;
+            color: red;
+            animation: blink 1s infinite;
+        }
+
+        /* 1. Ensure the top fixed navbar has a primary high z-index */
+        /* Bootstrap often uses z-index: 1030 for fixed elements. Let's start higher. */
+        .top-navbar-container .navbar.fixed-top {
+            /* The fixed position is already set in your HTML class, but it's important for z-index to work. */
+            z-index: 1040;
+        }
+
+        /* 2. Critically, give the dropdown menus of the top navbar an even higher z-index */
+        /* This ensures the menus (the .dropdown-menu class) stack on top of everything else, including the sticky bar. */
+        .top-navbar-container .dropdown-menu {
+            z-index: 1050;
+        }
+
+        /* 3. Adjust the sticky navbar position to sit *below* the fixed top bar */
+        /* Your top bar seems to be about 32px high (judging by the py-1 class). */
+        .navbar.sticky-top {
+            top: 32px;
+            /* Set this value to the calculated height of your fixed-top navbar */
+            z-index: 1020;
+            /* Ensure the sticky bar is below the fixed-top bar (1040) */
+        }
+
+        /* 4. The spacer div needs to match the height of the fixed-top navbar */
+        #top-navbar-spacer {
+            height: 32px;
+            /* Set this value to the height of your fixed-top navbar */
+        }
+
+        /* Custom CSS for nested submenus in the sticky navbar */
+        /* Ensures the parent li has a positioning context for the submenu */
+        .navbar.sticky-top .dropdown-submenu {
+            position: relative;
+        }
+
+        /* Position the nested submenu */
+        .navbar.sticky-top .dropdown-submenu .dropdown-menu {
+            /* Set top to 0 or even 'auto' to align with the top of the parent li */
+            top: 0;
+            /* Set left to 100% to position it right next to the parent item */
+            left: 100%;
+            /* --- CRITICAL CHANGE: Remove the negative margin --- */
+            margin-top: 0;
+
+            /* Keep display logic for hidden/hover state */
+            display: none;
+            z-index: 1000;
+            /* Ensure it stays above other sticky content, if needed */
+        }
+
+        /* Show the submenu on hover */
+        .navbar.sticky-top .dropdown-submenu:hover>.dropdown-menu {
+            display: block;
+        }
+
+        /* Media query for mobile/small screens (keep stacking vertically) */
+        @media (max-width: 991.98px) {
+            .navbar.sticky-top .dropdown-submenu .dropdown-menu {
+                display: none !important;
+                position: static;
+                left: auto;
+                padding-left: 20px;
+                margin-top: 0;
+            }
+
+            .navbar.sticky-top .dropdown-submenu>.dropdown-menu.show {
+                display: block !important;
+                opacity: 1;
+                visibility: visible;
+            }
+        }
+
+        /* Fix mega menu overlapping */
+        .navbar.sticky-top .mega-dropdown {
+            position: static !important;
+            /* Important so menu stays inside navbar width */
+        }
+
+        .navbar.sticky-top .mega-menu {
+            left: 0;
+            right: 0;
+            width: 100%;
+            margin-top: 0;
+            border-top-left-radius: 0;
+            border-top-right-radius: 0;
+        }
+
+        /* Make mega menu content always stack correctly */
+        .navbar.sticky-top .mega-menu .row>div {
+            padding: 10px 15px;
+        }
+
+        /* Prevent dropdown overlap issues by forcing position static on large screens */
+        @media (min-width: 992px) {
+            .navbar.sticky-top .navbar .dropdown-menu.mega-menu {
+                display: none !important;
+                position: absolute !important;
+            }
+
+            .navbar.sticky-top .mega-dropdown:hover .mega-menu {
+                display: block !important;
+            }
+        }        
+    </style>
+</head>
+
+<body>
+    <!-- Spinner Start -->
+    <!-- Spinner Start -->
+    <div id="spinner"
+        class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+        <div class="spinner-grow text-primary" style="width: 3rem; height: 3rem;" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+    </div>
+    <!-- Spinner End -->
+     
+    <div id="top-navbar-spacer"></div>
+
+    <!-- Navbar Start -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#"><img src="img/logo.jpeg" style="height: 120px; width: 120px"></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" target="_blank" href="menu.html">Canteen Menu</a>
+                    </li>                   
+                   
+                    
+                </ul>
+                <form class="d-flex">
+                    <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+                    <button class="btn btn-outline-success" type="submit">Search</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+    <!-- Navbar End -->
+
+    <!-- Hero Start -->
+    <div class="container-fluid pb-5 hero-header bg-light mb-5">
+        <div class="container py-5">
+            <div class="row g-5 align-items-center mb-5">
+                <div class="col-lg-6">
+                    <h1 class="display-1 mb-4 animated slideInRight">Where Deadlines Pause and <span class="text-primary">Hunger Wins</span></h1>
+                    <h5 class="d-inline-block border border-2 border-white py-3 px-5 mb-0 animated slideInRight">
+                        An Award Winning Cafe</h5>
+                </div>
+                <div class="col-lg-6">
+                    <div class="owl-carousel header-carousel animated fadeIn">
+                        <img class="img-fluid" src="img/hero-slider-4.jpg" alt="">
+                        <img class="img-fluid" src="img/hero-slider-3.jpg" alt="">
+                        <img class="img-fluid" src="img/hero-slider-2.jpg" alt="">
+                        <img class="img-fluid" src="img/hero-slider-1.jpg" alt="">
+                    </div>
+                </div>
+            </div>          
+        </div>
+    </div>
+    <!-- Hero End -->
+
+
+    <!-- About Start -->
+   
+    <!-- About End -->
+
+
+    <!-- Feature Start -->
+    <div class="container-fluid py-5">
+        <div class="container">
+            <div class="text-center wow fadeIn" data-wow-delay="0.1s">
+                <h1 class="mb-5">Why People <span class="text-uppercase text-primary bg-light px-2">Choose Us</span>
+                </h1>
+            </div>
+            <div class="row g-5 align-items-center text-center">
+                <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay="0.1s">
+                    <i class="fa fa-calendar-alt fa-5x text-primary mb-4"></i>
+                    <h4>22+ Years Experience</h4>                    
+                </div>
+                <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay="0.3s">
+                    <i class="fa fa-tasks fa-5x text-primary mb-4"></i>
+                    <h4>Best Food Served</h4>                    
+                </div>
+                <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay="0.5s">
+                    <i class="fa fa-pencil-ruler fa-5x text-primary mb-4"></i>
+                    <h4>Healthy Food and Drinks</h4>                    
+                </div>                
+            </div>
+        </div>
+    </div>
+    <!-- Feature End -->
+
+
+    <!-- Project Start -->
+    
+    <!-- Project End -->
+
+
+    <!-- Service Start -->
+    
+    <!-- Service End -->
+
+
+    <!-- Team Start -->
+  
+    <!-- Team End -->
+
+
+    <!-- Testimonial Start -->
+  
+    <!-- Testimonial End -->
+
+
+    <!-- Newsletter Start -->
+   
+    <!-- Newsletter End -->
+
+
+    <!-- Footer Start -->
+    <div class="container-fluid bg-dark text-white-50 footer pt-5">
+        <div class="container py-5">
+            <div class="row g-5">
+                <div class="col-md-6 col-lg-3 wow fadeIn" data-wow-delay="0.1s">
+                    <a href="index.html" class="d-inline-block mb-3">
+                        <h1 class="text-white">BUDsBYTE</h1>
+                    </a>                    
+                </div>
+                <div class="col-md-6 col-lg-3 wow fadeIn" data-wow-delay="0.3s">
+                    <h5 class="text-white mb-4">Get In Touch</h5>
+                    <p class="text-white-50"><i class="fa fa-map-marker-alt me-3"></i>Academy of Technology, Adisaptagram, West Bengal, India</p>
+                    <p class="text-white-50"><i class="fa fa-phone-alt me-3"></i>+012 345 67890</p>
+                    <p class="text-white-50"><i class="fa fa-envelope me-3"></i>aot@example.com</p>
+                    <div class="d-flex pt-2">
+                        <a class="btn btn-outline-primary btn-square border-2 me-2" href="#!"><i
+                                class="fab fa-twitter"></i></a>
+                        <a class="btn btn-outline-primary btn-square border-2 me-2" href="#!"><i
+                                class="fab fa-facebook-f"></i></a>
+                        <a class="btn btn-outline-primary btn-square border-2 me-2" href="#!"><i
+                                class="fab fa-youtube"></i></a>
+                        <a class="btn btn-outline-primary btn-square border-2 me-2" href="#!"><i
+                                class="fab fa-instagram"></i></a>
+                        <a class="btn btn-outline-primary btn-square border-2 me-2" href="#!"><i
+                                class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>                
+            </div>
+        </div>
+        <div class="container wow fadeIn" data-wow-delay="0.1s">
+            <div class="copyright">
+                <div class="row">
+                    <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                        &copy; <a class="border-bottom" href="#!">budsnbytes.com</a>, All Right Reserved.
+
+                        <!--/*** This template is free as long as you keep the below author’s credit link/attribution link/backlink. ***/-->
+                        <!--/*** If you'd like to use the template without the below author’s credit link/attribution link/backlink, ***/-->
+                        <!--/*** you can purchase the Credit Removal License from "https://htmlcodex.com/credit-removal". ***/-->
+                        Designed By <a class="border-bottom" href="#">Indranath Sinha</a>.                        
+                    </div>                    
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Footer End -->
+
+
+    <!-- Back to Top -->
+    <a href="#!" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
+
+
+    <!-- JavaScript Libraries -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/wow/wow.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            /* ---------------------------------------------------
+               MOBILE CHECK
+               Returns true if width < 992 (Bootstrap mobile/tablet)
+            ---------------------------------------------------- */
+            function isMobile() {
+                return window.innerWidth < 992;
+            }
+
+            /* ---------------------------------------------------
+               TARGET SUBMENU TOGGLES ONLY INSIDE STICKY NAVBAR
+               Structure expected:
+               .navbar.sticky-top
+                   .dropdown-submenu
+                       > a.dropdown-toggle
+                       > ul.dropdown-menu
+            ---------------------------------------------------- */
+            const submenuLinks = document.querySelectorAll(
+                ".navbar.sticky-top .dropdown-submenu > a.dropdown-toggle"
+            );
+
+            /* ---------------------------------------------------
+               LOOP THROUGH EACH SUBMENU TOGGLE LINK
+            ---------------------------------------------------- */
+            submenuLinks.forEach(function (link) {
+
+                /* ---------------------------------------------------
+                   IMPORTANT FIX:
+                   Remove Bootstrap’s default dropdown behavior
+                   (Prevents Bootstrap from hijacking submenu clicks)
+                ---------------------------------------------------- */
+                link.removeAttribute("data-bs-toggle");
+
+                /* ---------------------------------------------------
+                   CLICK HANDLER — MOBILE ONLY
+                   - Prevent link navigation
+                   - Stop dropdown from closing
+                   - Toggle the submenu <ul> visibility
+                ---------------------------------------------------- */
+                link.addEventListener("click", function (e) {
+                    if (isMobile()) {
+
+                        e.preventDefault();      // stop link default behavior
+                        e.stopPropagation();     // prevent closing parent menu
+
+                        let submenu = this.nextElementSibling; // <ul.dropdown-menu>
+
+                        if (submenu) {
+                            submenu.classList.toggle("show");  // expand / collapse
+                        }
+                    }
+                });
+
+                /* ---------------------------------------------------
+                   DESKTOP HOVER: OPEN SUBMENU ON MOUSEENTER
+                   Only applies when NOT mobile
+                ---------------------------------------------------- */
+                link.parentElement.addEventListener("mouseenter", function () {
+                    if (!isMobile()) {
+                        const submenu = this.querySelector(".dropdown-menu");
+                        if (submenu) submenu.classList.add("show");
+                    }
+                });
+
+                /* ---------------------------------------------------
+                   DESKTOP HOVER: CLOSE SUBMENU ON MOUSELEAVE
+                ---------------------------------------------------- */
+                link.parentElement.addEventListener("mouseleave", function () {
+                    if (!isMobile()) {
+                        const submenu = this.querySelector(".dropdown-menu");
+                        if (submenu) submenu.classList.remove("show");
+                    }
+                });
+
+            });
+
+        });
+    </script>
+</body>
+
+</html>

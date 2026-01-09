@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AOT Canteen Menu</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f4f6f9;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        h1 {
+            font-weight: 700;
+            margin-bottom: 30px;
+        }
+
+        h4 {
+            color: #0d6efd;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .menu-card,
+        .cart-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .product {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 6px 0;
+            border-bottom: 1px dashed #ddd;
+        }
+
+        .product:last-child {
+            border-bottom: none;
+        }
+
+        .add-btn {
+            background: linear-gradient(45deg, #198754, #20c997);
+            color: white;
+            border: none;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .add-btn:hover {
+            opacity: 0.9;
+            transform: scale(1.05);
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+            padding: 6px 0;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .remove-btn {
+            background: linear-gradient(45deg, #dc3545, #ff6b6b);
+            border: none;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+        }
+
+        input[type="number"] {
+            width: 55px;
+            text-align: center;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        .total {
+            font-size: 20px;
+            font-weight: 700;
+            text-align: right;
+            margin-top: 15px;
+            color: #198754;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container my-4">
+        <h1 class="text-center">🍽️ AOT Canteen Menu</h1>
+        <div class="row">
+            <!-- MENU SECTION -->
+            <div class="col-md-6">
+
+                <div class="menu-card">
+                    <h4>☕ Tea</h4>
+                    <div class="product"><span>Lemon Tea – ₹10</span><button class="add-btn"
+                            onclick="addToCart(1,'Lemon Tea',10)">Add</button></div>
+                    <div class="product"><span>Milk Tea – ₹10</span><button class="add-btn"
+                            onclick="addToCart(2,'Milk Tea',10)">Add</button></div>
+                    <div class="product"><span>Darjeeling Tea – ₹15</span><button class="add-btn"
+                            onclick="addToCart(3,'Darjeeling Tea',15)">Add</button></div>
+                    <div class="product"><span>Assam Tea – ₹15</span><button class="add-btn"
+                            onclick="addToCart(4,'Assam Tea',15)">Add</button></div>
+                    <div class="product"><span>Ginger Tea – ₹15</span><button class="add-btn"
+                            onclick="addToCart(5,'Ginger Tea',15)">Add</button></div>
+                    <div class="product"><span>Black Tea – ₹15</span><button class="add-btn"
+                            onclick="addToCart(6,'Black Tea',15)">Add</button></div>
+                </div>
+            </div>
+            <div class="col-md-6">
+
+                <div class="menu-card">
+                    <h4>☕ Coffee</h4>
+                    <div class="product"><span>Black Coffee – ₹20</span><button class="add-btn"
+                            onclick="addToCart(7,'Black Coffee',20)">Add</button></div>
+                    <div class="product"><span>Milk Coffee – ₹25</span><button class="add-btn"
+                            onclick="addToCart(8,'Milk Coffee',25)">Add</button></div>
+                    <div class="product"><span>Espresso – ₹30</span><button class="add-btn"
+                            onclick="addToCart(9,'Espresso',30)">Add</button></div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="menu-card">
+                    <h4>🍜 Noodles</h4>
+
+                    <div class="product"><span>Veg – ₹40</span>
+                        <button class="add-btn" onclick="addToCart(20,'Veg Noodles',40)">Add</button>
+                    </div>
+
+                    <div class="product"><span>Chicken – ₹60</span>
+                        <button class="add-btn" onclick="addToCart(21,'Chicken Noodles',60)">Add</button>
+                    </div>
+
+                    <div class="product"><span>Egg – ₹50</span>
+                        <button class="add-btn" onclick="addToCart(22,'Egg Noodles',50)">Add</button>
+                    </div>
+
+                    <div class="product"><span>Mixed – ₹70</span>
+                        <button class="add-btn" onclick="addToCart(23,'Mixed Noodles',70)">Add</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="menu-card">
+                    <h4>🍝 Maggi</h4>
+
+                    <div class="product"><span>Dry – ₹30</span>
+                        <button class="add-btn" onclick="addToCart(24,'Dry Maggi',30)">Add</button>
+                    </div>
+
+                    <div class="product"><span>Gravy – ₹35</span>
+                        <button class="add-btn" onclick="addToCart(25,'Gravy Maggi',35)">Add</button>
+                    </div>
+
+                    <div class="product"><span>Cheese – ₹40</span>
+                        <button class="add-btn" onclick="addToCart(26,'Cheese Maggi',40)">Add</button>
+                    </div>
+
+                    <div class="product"><span>Chicken – ₹50</span>
+                        <button class="add-btn" onclick="addToCart(27,'Chicken Maggi',50)">Add</button>
+                    </div>
+
+                    <div class="product"><span>Egg – ₹45</span>
+                        <button class="add-btn" onclick="addToCart(28,'Egg Maggi',45)">Add</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="menu-card">
+                    <h4>🥚 Egg</h4>
+
+                    <div class="product"><span>Boiled – ₹10</span>
+                        <button class="add-btn" onclick="addToCart(29,'Boiled Egg',10)">Add</button>
+                    </div>
+
+                    <div class="product"><span>Omlet – ₹25</span>
+                        <button class="add-btn" onclick="addToCart(30,'Omlet',25)">Add</button>
+                    </div>
+
+                    <div class="product"><span>Poach – ₹20</span>
+                        <button class="add-btn" onclick="addToCart(31,'Poach Egg',20)">Add</button>
+                    </div>
+
+                    <div class="product"><span>Customized – ₹30</span>
+                        <button class="add-btn" onclick="addToCart(32,'Customized Egg',30)">Add</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="menu-card">
+                    <h4>🌯 Roll</h4>
+
+                    <div class="product"><span>Egg Roll – ₹30</span>
+                        <button class="add-btn" onclick="addToCart(33,'Egg Roll',30)">Add</button>
+                    </div>
+
+                    <div class="product"><span>Chicken Roll – ₹50</span>
+                        <button class="add-btn" onclick="addToCart(34,'Chicken Roll',50)">Add</button>
+                    </div>
+
+                    <div class="product"><span>Veg Roll – ₹35</span>
+                        <button class="add-btn" onclick="addToCart(35,'Veg Roll',35)">Add</button>
+                    </div>
+
+                    <div class="product"><span>Paneer Roll – ₹45</span>
+                        <button class="add-btn" onclick="addToCart(36,'Paneer Roll',45)">Add</button>
+                    </div>
+
+                    <div class="product"><span>Egg Chicken Roll – ₹60</span>
+                        <button class="add-btn" onclick="addToCart(37,'Egg Chicken Roll',60)">Add</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="menu-card">
+                    <h4>🍤 Fritter</h4>
+
+                    <div class="product"><span>Veg Cutlet – ₹20</span>
+                        <button class="add-btn" onclick="addToCart(38,'Veg Cutlet',20)">Add</button>
+                    </div>
+
+                    <div class="product"><span>Fish Fry – ₹50</span>
+                        <button class="add-btn" onclick="addToCart(39,'Fish Fry',50)">Add</button>
+                    </div>
+
+                    <div class="product"><span>Chicken Fry – ₹60</span>
+                        <button class="add-btn" onclick="addToCart(40,'Chicken Fry',60)">Add</button>
+                    </div>
+
+                    <div class="product"><span>Fish Finger – ₹55</span>
+                        <button class="add-btn" onclick="addToCart(41,'Fish Finger',55)">Add</button>
+                    </div>
+
+                    <div class="product"><span>Soyabean Cutlet – ₹25</span>
+                        <button class="add-btn" onclick="addToCart(42,'Soyabean Cutlet',25)">Add</button>
+                    </div>
+
+                    <div class="product"><span>Chicken Popcorn – ₹65</span>
+                        <button class="add-btn" onclick="addToCart(43,'Chicken Popcorn',65)">Add</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="menu-card">
+                    <h4>🍱 Combo</h4>
+
+                    <div class="product"><span>Fried Rice & Chilli Chicken – ₹120</span>
+                        <button class="add-btn" onclick="addToCart(44,'Fried Rice & Chilli Chicken',120)">Add</button>
+                    </div>
+
+                    <div class="product"><span>Fried Rice & Chilli Paneer – ₹110</span>
+                        <button class="add-btn" onclick="addToCart(45,'Fried Rice & Chilli Paneer',110)">Add</button>
+                    </div>
+
+                    <div class="product"><span>Veg Noodles & Chilli Chicken – ₹115</span>
+                        <button class="add-btn" onclick="addToCart(46,'Veg Noodles & Chilli Chicken',115)">Add</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="menu-card">
+                    <h4>🍬 Sweets</h4>
+
+                    <div class="product"><span>Rasgulla – ₹15</span>
+                        <button class="add-btn" onclick="addToCart(47,'Rasgulla',15)">Add</button>
+                    </div>
+
+                    <div class="product"><span>Gulab Jamun – ₹15</span>
+                        <button class="add-btn" onclick="addToCart(48,'Gulab Jamun',15)">Add</button>
+                    </div>
+
+                    <div class="product"><span>Sandesh – ₹20</span>
+                        <button class="add-btn" onclick="addToCart(49,'Sandesh',20)">Add</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="menu-card">
+                    <h4>🍰 Savoury</h4>
+
+                    <div class="product"><span>Cake – ₹25</span>
+                        <button class="add-btn" onclick="addToCart(50,'Cake',25)">Add</button>
+                    </div>
+
+                    <div class="product"><span>Pastry – ₹35</span>
+                        <button class="add-btn" onclick="addToCart(51,'Pastry',35)">Add</button>
+                    </div>
+
+                    <div class="product"><span>Ice Cream – ₹30</span>
+                        <button class="add-btn" onclick="addToCart(52,'Ice Cream',30)">Add</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- CART SECTION -->
+            <div class="col-md-4">
+                <div class="cart-card">
+                    <h4>🧾 Your Cart</h4>
+                    <div id="cart"></div>
+                    <div class="total">Total: ₹ <span id="total">0</span></div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="cart-card">
+                    <button class="add-btn">Checkout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+        function addToCart(id, name, price) {
+            let item = cart.find(p => p.id === id);
+            if (item) {
+                item.qty++;
+            } else {
+                cart.push({ id, name, price, qty: 1 });
+            }
+            saveCart();
+            renderCart();
+        }
+
+        function updateQty(id, qty) {
+            let item = cart.find(p => p.id === id);
+            if (item && qty > 0) {
+                item.qty = qty;
+            }
+            saveCart();
+            renderCart();
+        }
+
+        function removeItem(id) {
+            cart = cart.filter(p => p.id !== id);
+            saveCart();
+            renderCart();
+        }
+
+        function renderCart() {
+            let cartDiv = document.getElementById('cart');
+            cartDiv.innerHTML = '';
+            let total = 0;
+
+            cart.forEach(item => {
+                total += item.price * item.qty;
+                cartDiv.innerHTML += `
+            <div class="cart-item">
+                <div>
+                    <strong>${item.name}</strong><br>
+                    ₹${item.price}
+                </div>
+                <input type="number" min="1" value="${item.qty}" 
+                    onchange="updateQty(${item.id}, this.value)">
+                <button class="remove-btn" onclick="removeItem(${item.id})">✖</button>
+            </div>
+        `;
+            });
+
+            document.getElementById('total').innerText = total;
+        }
+
+        function saveCart() {
+            localStorage.setItem('cart', JSON.stringify(cart));
+        }
+
+        renderCart();
+    </script>
+
+</body>
+
+</html>
